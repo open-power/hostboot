@@ -6,7 +6,7 @@
 #
 # OpenPOWER HostBoot Project
 #
-# Contributors Listed Below - COPYRIGHT 2015,2025
+# Contributors Listed Below - COPYRIGHT 2015,2026
 # [+] International Business Machines Corp.
 #
 #
@@ -250,9 +250,10 @@ $RealScript -x [XML filename] [OPTIONS]
 Options:
         -build <hb | fsp> = hb  - process HB targets only (the default)
                             fsp - process FSP targets in addition to HB targets
-        -c <2N | w> = special configurations we want to run
+        -c <2N | w | l> = special configurations we want to run
                       2N - special 2 node config with extra ABUS links
                       w - Special SMP wrap config
+                      l - Special SMP legacy wrap config
         -d = run in debug mode
         -f = force output file creation even when errors
         -fh = print the full hierarchy of the XML file
@@ -434,7 +435,8 @@ sub getAndValidateCallerInputOptions
     # If caller used an invalid option for 'system_config' then state so and exit
     if ( ($system_config ne "")     &&
          ($system_config ne "2N")   &&
-         ($system_config ne "w")  )
+         ($system_config ne "w")    &&
+         ($system_config ne "l")  )
 
     {
         print "\nInvalid input \"$system_config\" for option -c\n";
@@ -4627,9 +4629,11 @@ sub postProcessIohs
     my $targetType = targetTypeSanityCheck($targetObj, $target, "IOHS");
     validateTargetHasBeenPreProcessed($targetObj, $target);
 
-    # If in SMP WRAP mode, then ignore the IOHS_CONFIG_MODE attribute of the IOHS
-    # target and process *all* bus connections of type SMPA and SMPX .
-    if ($targetObj->{system_config} eq "w")
+    # If in SMP WRAP or legacy WRAP mode, then ignore the IOHS_CONFIG_MODE
+    # attribute of the IOHS target and process *all* bus connections of type
+    # SMPA and SMPX .
+    if (($targetObj->{system_config} eq "w") ||
+        ($targetObj->{system_config} eq "l"))
     {
         # Iterate over the children looking for ABUS/XBUS
         foreach my $child (@{ $targetObj->getTargetChildren($target) })
@@ -4709,7 +4713,7 @@ sub postProcessIohs
                 }
             } # foreach my $child (@{ $targetObj->getTargetChildren($target) })
         } # end if ($iohsConfigMode eq "SMPA") ... elseif ...
-    } # if ($targetObj->{system_config} eq "w") ... else ...
+    } # if (system_config is "w" or "l") ... else ...
 
 } # end sub postProcessIohs
 
@@ -4738,6 +4742,7 @@ sub processSmpX
         # Create some useful variables to help w/sorting out the configuration
         my $defaultConfig = "d";
         my $wrapConfig    = "w";
+        my $legacyWrapConfig = "l";
         my $denaliFlat8   = "f";
         my $config = $defaultConfig;
 
@@ -4760,6 +4765,7 @@ sub processSmpX
         # The CONFIG_APPLY bus attribute carries a comma separated values for each
         # X-bus connection. It can currently take the following values.
         # "w" - This connection is applicable only in wrap config
+        # "l" - This connection is applicable only in legacy wrap config
         # "d" - This connection is applicable in default config (non-wrap mode).
         # "f" - This is for the Denali Flat 8, checked for in the 'elsif' statement below
         # If CONFIG_APPLY does not match the system configuration we are
@@ -4768,8 +4774,10 @@ sub processSmpX
         # If "w" is not there, then we skip the connection and mark peers
         # as NULL
         my $nullifyFlag = true;  # default to true unless a valid config flag found
-        if (($systemConfig eq $wrapConfig && $config =~ /$wrapConfig/) ||
-           ($systemConfig ne $wrapConfig && $config =~ /$defaultConfig/))
+        if ((($systemConfig eq $wrapConfig || $systemConfig eq $legacyWrapConfig) &&
+             $config =~ /$systemConfig/) ||
+            (($systemConfig ne $wrapConfig && $systemConfig ne $legacyWrapConfig) &&
+             $config =~ /$defaultConfig/))
         {
             # Don't nullify the configuration attributes
             $nullifyFlag = false;
@@ -4839,6 +4847,7 @@ sub processSmpA
             # for each A-bus connection. For eg.,
             # "2,3,4" - This connection is applicable in 2,3 and 4 node config
             # "w" - This connection is applicable only in wrap config
+            # "l" - This connection is applicable only in legacy wrap config
             # "f" - This is for the Denali Flat 8
             # "2" - This connection is applicable only in 2 node config
             # "4" - This connection is applicable only in 4 node config
@@ -4905,9 +4914,9 @@ sub processSmpA
                    setCommonBusConfigAttributes($targetObj, $target, $parentTarget,
                                                 $busConnection, $nullifyFlag);
 
-            # If SMP WRAP configuration then set these variables for both source
-            # and destination targets
-            if ($systemConfig eq "w")
+            # If SMP WRAP or legacy WRAP configuration then set these variables
+            # for both source and destination targets
+            if ($systemConfig eq "w" || $systemConfig eq "l")
             {
                 $targetObj->setAttribute($busSrcTarget, "IOHS_CONFIG_MODE", "SMPX");
                 $targetObj->setAttribute($busSrcTarget, "IOHS_DRAWER_INTERCONNECT", "FALSE");
