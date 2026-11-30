@@ -5,7 +5,7 @@
 #
 # OpenPOWER HostBoot Project
 #
-# Contributors Listed Below - COPYRIGHT 2022
+# Contributors Listed Below - COPYRIGHT 2022,2026
 # [+] International Business Machines Corp.
 #
 #
@@ -90,7 +90,7 @@ STRIP_ARCHIVES = 1
 $(IBM_ECC_PREFIX)/vpdecc.h $(IBM_ECC_PREFIX)/vpdecc.c $(IBM_ECC_PREFIX)/vpdecc_support.h $(IBM_ECC_PREFIX)/vpdecc_support.c :
 	cd $(ROOTPATH)/$(IBM_ECC_PATH) && \
 	git init && \
-	git fetch git@github.ibm.com:open-power/ibm-fw-proprietary.git && \
+	git fetch https://github.ibm.com/open-power/ibm-fw-proprietary.git && \
 	git checkout $$(cat $(IBM_FW_PROPRIETARY_COMMIT))
 
 # Copy libecc_static.a from the precompiled libraries directory if it
