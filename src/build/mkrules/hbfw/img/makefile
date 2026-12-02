@@ -5,7 +5,7 @@
 #
 # OpenPOWER HostBoot Project
 #
-# Contributors Listed Below - COPYRIGHT 2025
+# Contributors Listed Below - COPYRIGHT 2025,2026
 # [+] International Business Machines Corp.
 #
 #
@@ -392,7 +392,7 @@ DENALI_WOFDATA_IMG = ${ENGD_WOFPATH:Fdenali_wof_data.bin}
 # genPnorImages will handle multiple HBD=binfile pairs
 DENALI_HBD_IMGS = HBD=${${HBFW_TARGPATH:FDENALI_node_0_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FDENALI_node_1_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FDENALI_node_2_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FDENALI_node_3_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FDENALI_SMP_WRAP_node_0_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FDENALI_2N_node_0_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FDENALI_2N_node_1_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FDENALI_FLAT8_node_0_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FDENALI_FLAT8_node_1_hb_targeting.bin}:P}
 
-MCKINLEY_HBD_IMGS = HBD=${${HBFW_TARGPATH:FMCKINLEY_node_0_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_node_1_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_node_2_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_node_3_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_SMP_WRAP_node_0_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_2N_node_0_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_2N_node_1_hb_targeting.bin}:P}
+MCKINLEY_HBD_IMGS = HBD=${${HBFW_TARGPATH:FMCKINLEY_node_0_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_node_1_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_node_2_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_node_3_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_SMP_WRAP_node_0_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_2N_node_0_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_2N_node_1_hb_targeting.bin}:P},HBD=${${HBFW_TARGPATH:FMCKINLEY_SMP_LEGACY_WRAP_node_0_hb_targeting.bin}:P}
 
 # Input fake images
 
